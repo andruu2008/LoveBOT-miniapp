@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Для тебя ❤️</title>
+    <style>
+        body { 
+            margin: 0; 
+            display: flex; 
+            flex-direction: column;
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4); 
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+        }
+        .heart { 
+            font-size: 120px; 
+            animation: beat 1s infinite ease-in-out; 
+        }
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.4); }
+        }
+        .poem { 
+            text-align: center; 
+            color: #fff; 
+            font-size: 22px; 
+            line-height: 1.6;
+            padding: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .falling-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="falling-hearts"></div>
+    <div class="heart">❤️</div>
+    <div class="poem">
+        Ты прекрасна, как белая роза,<br>
+        В утренней росе, нежна и чиста.<br>
+        Твой взгляд, как солнца луч у небосвода,<br>
+        Согревает душу, словно весна.<br><br>
+        Люблю!
+    </div>
+    <script>
+        //падающие сердечки
+        const container = document.querySelector('.falling-hearts');
+        for (let i = 0; i < 30; i++) {
+            const heart = document.createElement('div');
+            heart.textContent = '💖';
+            heart.style.position = 'absolute';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animation = `fall ${Math.random() * 3 + 3}s linear infinite`;
+            heart.style.animationDelay = Math.random() * 3 + 's';
+            container.appendChild(heart);
+        }
+        //keyframes динамически
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                from { top: -50px; opacity: 1; }
+                to { top: 100vh; opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
